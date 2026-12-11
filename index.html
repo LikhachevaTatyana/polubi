@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Полюби себя">
+<meta name="theme-color" content="#f7efe6">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<title>Полюби себя</title>
+</head>
+<body>
+<div class="lock" id="lock" hidden>
+  <div class="lock-in">
+    <div class="lock-ic">♡</div>
+    <div class="lock-t">Введи код</div>
+    <div class="pin-dots" id="pin-dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+  </div>
+</div>
+<div class="wrap">
+
+<!-- Я: личный кабинет персонажа -->
+<section class="view" id="v-me">
+  <div class="hero">
+    <button class="ava" id="ava" aria-label="Сменить аватар">🦊</button>
+    <div class="hero-txt">
+      <input type="text" id="me-name" class="name-in" placeholder="Твоё имя" maxlength="24">
+      <div class="title" id="me-title">Новичок</div>
+    </div>
+    <div class="lvl"><div class="lvl-n" id="me-lvl">1</div><div class="lvl-t">уровень</div></div>
+  </div>
+  <div class="xp"><div class="xp-bar"><i id="xp-fill"></i></div><div class="xp-t" id="xp-t"></div></div>
+  <div class="ava-pick" id="ava-pick" hidden></div>
+
+  <div class="card">
+    <div class="label">Характеристики</div>
+    <div id="attrs"></div>
+  </div>
+
+  <div class="card" id="body-card">
+    <div class="label">Тело</div>
+    <div class="body-in">
+      <label>Рост, см<input type="text" inputmode="decimal" id="me-h" placeholder="165"></label>
+      <label>Вес, кг<input type="text" inputmode="decimal" id="me-w" placeholder="58"></label>
+    </div>
+    <button class="btn main" id="me-save">Сохранить</button>
+    <div class="bmi" id="bmi" hidden>
+      <div class="bmi-top"><div class="bmi-n" id="bmi-n"></div><div class="bmi-cat" id="bmi-cat"></div></div>
+      <div class="bmi-scale"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><b id="bmi-pin"></b></div>
+      <div class="bmi-lbl"><span style="left:0">16</span><span style="left:13.2%">18,5</span><span style="left:47.4%">25</span><span style="left:73.7%">30</span><span style="left:100%">35</span></div>
+      <div class="bmi-phrase" id="bmi-phrase"></div>
+      <div class="src">ИМТ — грубый ориентир по шкале ВОЗ. Он не учитывает мышцы и сложение и ничего не говорит о том, какая ты.</div>
+    </div>
+    <div id="w-log"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Достижения <span id="ach-n"></span></div>
+    <div class="ach" id="ach"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Настройки</div>
+    <label class="sw"><span><b>Режим «Минимум»</b><small>Только главное: заслуга, забота, копилка</small></span><input type="checkbox" id="set-min"><i></i></label>
+    <label class="sw"><span><b>Показывать блок «Тело»</b><small>Можно скрыть, если вес тревожит</small></span><input type="checkbox" id="set-body"><i></i></label>
+    <label class="sw"><span><b>Код на вход</b><small id="pin-note">Чтобы никто не прочитал записи</small></span><input type="checkbox" id="set-pin"><i></i></label>
+  </div>
+
+  <div class="card">
+    <div class="label">Напоминание о витаминах</div>
+    <div class="sub" style="margin-top:0">Приложение само не может прислать уведомление. Поэтому добавим ежедневное событие в календарь телефона — он напомнит.</div>
+    <div class="edit-row"><input type="text" id="rem-time" value="09:00" inputmode="numeric" maxlength="5"><button class="btn ghost small" id="rem-make">В календарь</button></div>
+    <div class="src">Откроется файл календаря → «Добавить все». Время можно поменять.</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Копия записей</div>
+    <div class="sub" style="margin-top:0" id="backup-note"></div>
+    <div class="row"><button class="btn ghost" id="backup-me">Сохранить копию</button></div>
+  </div>
+</section>
+
+<!-- СЕГОДНЯ -->
+<section class="view on" id="v-today">
+  <h1>Полюби <i>себя</i></h1>
+  <div class="sub" id="today-date"></div>
+  <div class="banner" id="backup-banner" hidden>
+    <span>Неделю не сохраняла копию. Записи живут только в этом телефоне.</span>
+    <button class="btn small" id="backup-now">Сохранить</button>
+  </div>
+
+  <div class="card">
+    <div class="seg" id="kind">
+      <button class="on" data-k="merit">✦ Заслуга</button>
+      <button data-k="bound">◆ Отстояла себя</button>
+    </div>
+    <textarea id="merit" rows="2"></textarea>
+    <div class="hint" id="merit-hint"></div>
+    <button class="btn main" id="merit-add">＋ В копилку</button>
+  </div>
+
+  <div class="card stem" id="stem-card">
+    <div class="label">Фраза дня · 5% добрее</div>
+    <div class="stem-q" id="stem-q"></div>
+    <textarea id="stem-a" rows="2" placeholder="Закончи фразу быстро, не думая"></textarea>
+    <button class="btn main" id="stem-save">Сохранить</button>
+    <div id="stem-hist"></div>
+    <div class="src">Упражнение Натаниэля Брандена «Шесть столпов самооценки». Пиши первое, что пришло.</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Забота о себе <a id="care-edit">Настроить</a></div>
+    <div id="care-list"></div>
+    <div id="care-editor" hidden>
+      <div id="care-edit-list"></div>
+      <div class="edit-row"><input type="text" id="care-new" placeholder="Например: Магний"><button class="btn ghost small" id="care-add">Добавить</button></div>
+    </div>
+    <div class="src">Каждая галочка — голос за то, какой ты хочешь быть. Пропуск — не провал.</div>
+  </div>
+
+  <div class="card" id="sleep-card">
+    <div class="label">Сон прошлой ночью <span id="sleep-avg"></span></div>
+    <div class="body-in">
+      <label>Легла<input type="time" id="sl-bed" value="23:30"></label>
+      <label>Встала<input type="time" id="sl-wake" value="07:00"></label>
+    </div>
+    <div class="sleep-h" id="sleep-h"></div>
+    <button class="btn main" id="sl-save">Сохранить сон</button>
+    <div class="sbars" id="sbars"></div>
+    <div class="src">Взрослым обычно нужно 7–9 часов. Недосып делает злость быстрее, а критика внутри — громче.</div>
+  </div>
+
+  <div class="card" id="eve-card">
+    <div class="label">Вечер · 3 строки</div>
+    <div class="q"><p>Что я сегодня сделала</p><input type="text" id="e1"></div>
+    <div class="q"><p>Что получилось</p><input type="text" id="e2"></div>
+    <div class="q"><p>Как я о себе позаботилась</p><input type="text" id="e3"></div>
+    <div class="hint" id="eve-hint"></div>
+    <button class="btn main" id="eve-save">Сохранить вечер</button>
+  </div>
+</section>
+
+<!-- ПУТЬ -->
+<section class="view" id="v-path">
+  <h1>Мой <i>путь</i></h1>
+  <div class="sub">К чему иду и от чего отказываюсь.</div>
+
+  <div class="card">
+    <div class="label">Цели</div>
+    <div id="goals"></div>
+    <div class="edit-row"><input type="text" id="goal-new" placeholder="Например: спокойно снимать рилсы с лицом"><button class="btn ghost small" id="goal-add">Добавить</button></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Отказываюсь от</div>
+    <div id="quits"></div>
+    <div class="edit-row"><input type="text" id="quit-new" placeholder="Например: кричать на детей"><button class="btn ghost small" id="quit-add">Добавить</button></div>
+    <div class="src">Срыв — не провал. Сдержалась — запиши. Сорвалась — помирись и тоже запиши: это то, чему учатся дети.</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Особое время с детьми</div>
+    <div id="kids"></div>
+    <div class="edit-row"><input type="text" id="kid-new" placeholder="Имя ребёнка"><button class="btn ghost small" id="kid-add">Добавить</button></div>
+    <div class="src">10–15 минут в день с каждым отдельно, без телефона. Ребёнок выбирает, чем заняться. Это то, что предупреждает срывы.</div>
+  </div>
+
+  <div class="card stop" id="stop-card">
+    <div class="label">Когда закипаю</div>
+    <ol class="stop-list">
+      <li><b>Стоп.</b> Замолчать на полуслове — это можно.</li>
+      <li><b>Выдох.</b> Медленно, на 4 счёта. Ещё раз.</li>
+      <li><b>Шаг назад.</b> Отойти, сесть, разжать руки.</li>
+      <li><b>Сказать о себе:</b> «Я злюсь. Мне нужна минута».</li>
+      <li><b>Потом вернуться</b> и спокойно сказать, что нужно.</li>
+    </ol>
+    <div class="src">По книге Лоры Маркхэм «Спокойные родители — счастливые дети».</div>
+  </div>
+</section>
+
+<!-- КРИТИК -->
+<section class="view" id="v-critic">
+  <h1>Поспорить <i>с критиком</i></h1>
+  <div class="sub">Внутренний голос ругает? Запиши его слова и ответь, как ответила бы подруге.</div>
+  <div class="card">
+    <div class="label"><span><span class="step">1</span>Что говорит критик</span></div>
+    <textarea id="c-thought" rows="2" placeholder="Например: я глупая, ничего не умею"></textarea>
+    <div class="belief"><span>Насколько веришь этой мысли</span><b id="b0-v">80%</b></div>
+    <input type="range" id="b0" min="0" max="100" step="5" value="80">
+  </div>
+  <div class="card">
+    <div class="label"><span><span class="step">2</span>Какая это ошибка мышления</span></div>
+    <div class="chips" id="c-dist"></div>
+    <div class="dhint" id="c-dhint">Выбери одну или несколько — смотри подсказку.</div>
+  </div>
+  <div class="card">
+    <div class="label"><span><span class="step">3</span>Что сказала бы подруге</span></div>
+    <textarea id="c-answer" rows="3" placeholder="Например: ты третий год ведёшь своё дело, у тебя отличные отзывы"></textarea>
+    <div class="belief"><span>А теперь насколько веришь той мысли</span><b id="b1-v">80%</b></div>
+    <input type="range" id="b1" min="0" max="100" step="5" value="80">
+    <button class="btn main" id="c-save">Ответ — в копилку</button>
+  </div>
+  <div class="src">По книге Дэвида Бёрнса «Терапия настроения» (когнитивно-поведенческий подход).</div>
+</section>
+
+<!-- КОПИЛКА -->
+<section class="view" id="v-bank">
+  <h1>Копилка</h1>
+  <div class="card" id="week-card">
+    <h2 id="week-title">Эта неделя</h2>
+    <div class="sub" id="week-sub"></div>
+    <div class="stats">
+      <div class="stat m"><div class="n" id="w-m">0</div><div class="t">заслуг</div></div>
+      <div class="stat b"><div class="n" id="w-b">0</div><div class="t">отстояла себя</div></div>
+      <div class="stat c"><div class="n" id="w-c">0</div><div class="t">ответов критику</div></div>
+      <div class="stat h"><div class="n" id="w-h">0</div><div class="t">галочек заботы</div></div>
+    </div>
+    <div class="stats two">
+      <div class="stat g"><div class="n" id="w-g">0</div><div class="t">шагов к целям</div></div>
+      <div class="stat hq"><div class="n" id="w-q">0</div><div class="t">сдержалась и помирилась</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 id="month-title">Этот месяц</h2>
+    <div class="stats">
+      <div class="stat m"><div class="n" id="mo-all">0</div><div class="t">записей</div></div>
+      <div class="stat h"><div class="n" id="mo-care">0</div><div class="t">дней заботы</div></div>
+      <div class="stat hq"><div class="n" id="mo-held">0</div><div class="t">сдержалась</div></div>
+      <div class="stat c"><div class="n" id="mo-kids">0</div><div class="t">особое время</div></div>
+    </div>
+    <div id="chart-wrap" hidden>
+      <div class="label" style="margin-top:16px">Насколько верю критику</div>
+      <svg id="chart" viewBox="0 0 320 120" preserveAspectRatio="none"></svg>
+      <div class="legend"><span><i class="lg0"></i>до ответа</span><span><i class="lg1"></i>после ответа</span></div>
+    </div>
+  </div>
+  <div class="card counter"><div class="n" id="count">0</div><div class="t" id="count-t">фактов обо мне</div></div>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">Все</button>
+    <button data-f="merit">✦ Заслуги</button>
+    <button data-f="bound">◆ Отстояла себя</button>
+    <button data-f="critic">❝ Ответы критику</button>
+    <button data-f="goal">➶ Шаги к целям</button>
+    <button data-f="quit">○ Сдержалась</button>
+  </div>
+  <div id="list"></div>
+  <div class="row">
+    <button class="btn main" id="export-txt">Выгрузить текстом для Claude</button>
+  </div>
+  <div class="row">
+    <button class="btn ghost" id="export">Сохранить копию</button>
+    <button class="btn ghost" id="import">Загрузить копию</button>
+  </div>
+  <div class="src">«Текстом для Claude» — читаемый файл для разговора. «Копия» — для переноса на другое устройство.</div>
+  <input type="file" id="import-file" accept=".json" hidden>
+</section>
+
+<!-- МНЕ ПЛОХО -->
+<section class="view" id="v-sos">
+  <h1>Мне <i>плохо</i></h1>
+  <div class="sub">Прочитай медленно. Можно положить руку на грудь.</div>
+  <div class="neff" id="neff"></div>
+  <div class="card" style="text-align:center">
+    <h2>А теперь факты.<br>Их сделала ты.</h2>
+  </div>
+  <div id="facts"></div>
+  <div class="row"><button class="btn main" id="more">Ещё факты</button></div>
+  <div class="src">Три фразы — упражнение «перерыв самосострадания» Кристин Нефф.</div>
+  <div class="card crisis">
+    <b>Если совсем тяжело</b> — позвони. Бесплатно, анонимно, круглосуточно, в том числе для родителей:
+    <a href="tel:88002000122">8-800-2000-122</a>
+  </div>
+</section>
+
+</div>
+
+<nav class="tabs">
+  <button class="tab" data-v="me"><span class="ic">☺︎</span>Я</button>
+  <button class="tab on" data-v="today"><span class="ic">☀︎</span>Сегодня</button>
+  <button class="tab" data-v="path" id="tab-path"><span class="ic">➶</span>Путь</button>
+  <button class="tab" data-v="critic" id="tab-critic"><span class="ic">❝</span>Критик</button>
+  <button class="tab" data-v="bank"><span class="ic">✦</span>Копилка</button>
+  <button class="tab" data-v="sos"><span class="ic">♡</span>Мне плохо</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
