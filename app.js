@@ -40,8 +40,9 @@
     d.me = d.me || { name: '', ava: '🦊', h: '', wlog: [], lvl: 1 };
     d.stems = d.stems || {}; d.kids = d.kids || []; d.kidlog = d.kidlog || {}; d.slips = d.slips || [];
     d.set = d.set || { mini: false, body: true, pin: '' }; d.lastBackup = d.lastBackup || 0; d.sleep = d.sleep || {};
-    d.care.items.forEach(function (it) { if (it.note === 'не запивать чаем и кофе') it.note = 'как назначил врач'; });
     d.care = d.care || { items: DEFAULT_CARE.slice(), log: {} };
+    d.care.items = d.care.items || DEFAULT_CARE.slice(); d.care.log = d.care.log || {};
+    d.care.items.forEach(function (it) { if (it.note === 'не запивать чаем и кофе') it.note = 'как назначил врач'; });
     if (d.pills) { Object.keys(d.pills).forEach(function (k) { (d.care.log[k] = d.care.log[k] || {}).pills = 1; }); if (!d.care.items.some(function (i) { return i.id === 'pills'; })) d.care.items.unshift({ id: 'pills', name: 'Таблетки', note: '' }); delete d.pills; }
     d.merits.forEach(function (m) { m.k = m.k || 'merit'; });
     return d;
